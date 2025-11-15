@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Duck shooter</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Prevent text selection and callout menus on long touch */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        #gameArea {
+            -webkit-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Game Header -->
+        <div class="game-header">
+            <div class="score">
+                <span class="label">คะแนน:</span>
+                <span id="score">0</span>
+            </div>
+            <div class="wave-info">
+                <span class="label">Wave:</span>
+                <span id="wave">1</span> / 10
+            </div>
+            <div class="chick-counter">
+                <span id="chickCounter">5/5</span> 🐤
+            </div>
+            <div class="hearts">
+                <span id="hearts">❤️❤️❤️</span>
+            </div>
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen" id="startScreen">
+            <div class="start-content">
+                <h1>🐤 Chick Shooter 🐤</h1>
+                <p>กดลูกไก่ให้หมดทั้ง Wave</p>
+                <p>ก่อนที่ชีวิตจะหมด!</p>
+                <button class="start-btn" onclick="startGame()">START GAME</button>
+            </div>
+        </div>
+
+        <!-- Game Area with Border -->
+        <div class="game-frame">
+            <div class="game-area" id="gameArea">
+            </div>
+        </div>
+
+        <!-- Game Over Screen -->
+        <div class="game-over-screen" id="gameOverScreen">
+            <div class="game-over-content">
+                <h1>เกมจบแล้ว!</h1>
+                <p class="wave-reached">ผ่านมา: <span id="waveReached">0</span> / 10 Wave</p>
+                <p class="skill-level" id="skillLevel"></p>
+                <p class="skill-details" id="skillDetails"></p>
+                <button class="restart-btn" onclick="restartGame()">เล่นใหม่</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Lock screen orientation to portrait on mobile devices
+        if (window.screen && window.screen.orientation) {
+            window.screen.orientation.lock('portrait-primary').catch(err => {
+                console.log('Screen orientation lock not supported:', err);
+            });
+        }
+        
+        // Prevent default touch behaviors (scrolling, zoom, context menu)
+        document.addEventListener('touchmove', (e) => {
+            if (e.target.id !== 'gameArea' && !e.target.classList.contains('chick')) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+        
+        document.addEventListener('gesturestart', (e) => {
+            e.preventDefault();
+        });
+    </script>
+</body>
+</html>
